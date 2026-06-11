@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игровая экономика - Браузерная игра</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Хедер с балансом -->
+        <header class="game-header">
+            <div class="user-info">
+                <div class="avatar">👤</div>
+                <div class="user-stats">
+                    <div class="username" id="username">Игрок</div>
+                    <div class="level">Уровень <span id="level">1</span></div>
+                </div>
+            </div>
+            <div class="balance">
+                <div class="coins">
+                    <span class="coin-icon">🪙</span>
+                    <span id="coins">0</span>
+                </div>
+                <div class="gems">
+                    <span class="gem-icon">💎</span>
+                    <span id="gems">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Навигация -->
+        <nav class="game-nav">
+            <button class="nav-btn active" data-tab="main">🏠 Главная</button>
+            <button class="nav-btn" data-tab="shop">🛒 Магазин</button>
+            <button class="nav-btn" data-tab="inventory">🎒 Инвентарь</button>
+            <button class="nav-btn" data-tab="quests">📜 Задания</button>
+            <button class="nav-btn" data-tab="rating">🏆 Рейтинг</button>
+        </nav>
+
+        <!-- Контент табов -->
+        <main class="game-content">
+            <!-- Главная -->
+            <section class="tab-content active" id="main">
+                <div class="daily-bonus card">
+                    <h2>Ежедневный бонус</h2>
+                    <div class="bonus-timer" id="bonusTimer">
+                        <div class="bonus-icon">🎁</div>
+                        <button class="btn-claim" id="claimBonus">Получить награду!</button>
+                        <div class="timer-text" id="timerText"></div>
+                    </div>
+                    <div class="streak">Серия дней: <span id="streak">0</span> 🔥</div>
+                </div>
+
+                <div class="quick-actions">
+                    <div class="action-card card" onclick="game.earnCoins(10)">
+                        <div class="action-icon">⛏️</div>
+                        <h3>Собрать ресурсы</h3>
+                        <p>+10 монет</p>
+                    </div>
+                    <div class="action-card card" onclick="game.earnCoins(25)">
+                        <div class="action-icon">🎯</div>
+                        <h3>Выполнить миссию</h3>
+                        <p>+25 монет</p>
+                    </div>
+                    <div class="action-card card" onclick="game.earnGems(1)">
+                        <div class="action-icon">💰</div>
+                        <h3>Найти сокровище</h3>
+                        <p>+1 алмаз</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card card">
+                        <div class="stat-label">Всего заработано</div>
+                        <div class="stat-value" id="totalEarned">0 🪙</div>
+                    </div>
+                    <div class="stat-card card">
+                        <div class="stat-label">Всего потрачено</div>
+                        <div class="stat-value" id="totalSpent">0 🪙</div>
+                    </div>
+                    <div class="stat-card card">
+                        <div class="stat-label">Выполнено заданий</div>
+                        <div class="stat-value" id="completedQuests">0</div>
+                    </div>
+                    <div class="stat-card card">
+                        <div class="stat-label">Рефералов</div>
+                        <div class="stat-value" id="referrals">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Магазин -->
+            <section class="tab-content" id="shop">
+                <h2>Магазин предметов</h2>
+                <div class="shop-categories">
+                    <button class="category-btn active" data-category="all">Все</button>
+                    <button class="category-btn" data-category="weapons">Оружие</button>
+                    <button class="category-btn" data-category="armor">Броня</button>
+                    <button class="category-btn" data-category="consumables">Расходники</button>
+                </div>
+                <div class="shop-items" id="shopItems"></div>
+            </section>
+
+            <!-- Инвентарь -->
+            <section class="tab-content" id="inventory">
+                <h2>Ваш инвентарь</h2>
+                <div class="inventory-grid" id="inventoryGrid">
+                    <div class="empty-state">
+                        <div class="empty-icon">📦</div>
+                        <p>Инвентарь пуст. Купите предметы в магазине!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Задания -->
+            <section class="tab-content" id="quests">
+                <h2>Активные задания</h2>
+                <div class="quests-list" id="questsList"></div>
+            </section>
+
+            <!-- Рейтинг -->
+            <section class="tab-content" id="rating">
+                <h2>Топ игроков</h2>
+                <div class="rating-tabs">
+                    <button class="rating-tab-btn active" data-rating="coins">По монетам</button>
+                    <button class="rating-tab-btn" data-rating="level">По уровню</button>
+                </div>
+                <div class="rating-list" id="ratingList"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Модалка уведомлений -->
+    <div class="notification" id="notification"></div>
+
+    <script src="game.js"></script>
+</body>
+</html>
